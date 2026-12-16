@@ -55,7 +55,7 @@ while true; do
 	echo "1) Qwen 3.5 9B Uncensored"
 	echo "2) Gemma 4 12B Uncensored"
 	echo "0) Sair"
-	echo -en "${yellow}Escolha uma opção: ${nocolor}"
+	echo -en "\n${yellow}Escolha uma opção: ${nocolor}"
 	read -r opcao1
 
 	case "$opcao1" in
