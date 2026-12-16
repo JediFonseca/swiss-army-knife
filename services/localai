@@ -1,0 +1,70 @@
+#!/bin/bash
+
+green='\033[0;32m'
+yellow='\033[1;33m'
+red='\033[0;31m'
+blue='\033[0;36m'
+nocolor='\033[0m'
+
+dir="/mnt/Backup/Dados/Documentos/Llamafile"
+lfversion="llamafile-0.10.7"
+
+model1="Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf"
+mmproj1="mmproj-Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-BF16.gguf"
+
+model2="Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf"
+mmproj2="mmproj-Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced-BF16.gguf"
+
+
+#-----------------------------------------------------------------------------------#
+
+run_qwen () {
+
+"$dir/$lfversion" \
+-m "$dir/$model1" \
+--mmproj "$dir/$mmproj1" \
+--no-mmproj-offload \
+-ngl 999 \
+-c 25000 \
+-np 1
+
+}
+
+run_gemma () {
+
+"$dir/$lfversion" \
+-m "$dir/$model2" \
+--mmproj "$dir/$mmproj2" \
+--no-mmproj-offload \
+-ngl 999 \
+-c 25000 \
+-np 1
+
+}
+
+#-----------------------------------------------------------------------------------#
+
+while true; do
+
+	clear
+
+	echo -e "${blue}=============== MENU LLAMAFILE ===============${nocolor}"
+	echo
+	echo -e "${yellow}Version:${nocolor} $lfversion"
+	echo
+	echo "1) Qwen 3.5 9B Uncensored"
+	echo "2) Gemma 4 12B Uncensored"
+	echo "0) Sair"
+	echo -en "${yellow}Escolha uma opção: ${nocolor}"
+	read -r opcao1
+
+	case "$opcao1" in
+		1) run_qwen ;;
+		2) run_gemma ;;
+		0) echo ;
+		   echo -e "${yellow}Script encerrado!${nocolor}" ;
+		   echo ; exit 0 ;;
+		*) echo -e "${red}\nOpção inválida:${nocolor} Pressione ENTER para voltar ao menu." ; read -r  ;;
+	esac
+
+done
