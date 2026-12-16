@@ -60,9 +60,7 @@ while true; do
 		6) "$HOME/.local/bin/services/sysupdate" ;;
 		7) "$HOME/.local/bin/services/cleanup" ;;
 		8) "$HOME/.local/bin/services/localai"
-		0) echo ; 
-		   echo -e "${yellow}Script stopped!${nocolor}" ; 
-		   echo ; exit 0 ;;
+		0) echo -e "\n${yellow}Script stopped!${nocolor}\n" ; exit 0 ;;
 		*) echo -en "${red}\nInvalid option!\n\n${nocolor}"  ;;
 	esac
 	
