@@ -12,7 +12,7 @@ while true; do
 	
 	echo -e "${blue}========================= SWISS ARMY KNIFE - MAIN MENU =========================${nocolor}"
 	echo
-	echo "Version: 1.4"
+	echo "Version: 1.5"
 	echo
 	echo "1) Files syncing"
 	echo "2) Access homelab"
@@ -21,6 +21,7 @@ while true; do
 	echo "5) Run PCData"
 	echo "6) Update the system"
 	echo "7) Clean up the system"
+	echo "8) Run Local AI"
 	echo "0) Exit"
 	echo
 	echo -en "${yellow}Escolha uma opção: ${nocolor}"
@@ -58,6 +59,7 @@ while true; do
 		;;
 		6) "$HOME/.local/bin/services/sysupdate" ;;
 		7) "$HOME/.local/bin/services/cleanup" ;;
+		8) "$HOME/.local/bin/services/localai"
 		0) echo ;
 		   echo -e "${yellow}Script stopped!${nocolor}" ;
 		   echo ; exit 0 ;;
