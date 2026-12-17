@@ -12,16 +12,15 @@ while true; do
 	
 	echo -e "${blue}========================= SWISS ARMY KNIFE - MAIN MENU =========================${nocolor}"
 	echo
-	echo "Version: 1.5"
+	echo "Version: 1.6"
 	echo
 	echo "1) Files syncing"
 	echo "2) Access homelab"
 	echo "3) Check the active 'CPU governor'"
-	echo "4) Check user-installed systemd services"
-	echo "5) Run PCData"
-	echo "6) Update the system"
-	echo "7) Clean up the system"
-	echo "8) Run Local AI"
+	echo "4) Run PCData"
+	echo "5) Update the system"
+	echo "6) Clean up the system"
+	echo "7) Run Local AI"
 	echo "0) Exit"
 	echo
 	echo -en "${yellow}Escolha uma opção: ${nocolor}"
@@ -31,8 +30,7 @@ while true; do
 		1) "$HOME/.local/bin/services/mysync" ;;
 		2) exec "$HOME/.local/bin/services/homelab" ;;
 		3) "$HOME/.local/bin/services/cpufreq" ;;
-		4) "$HOME/.local/bin/services/myservices" ;;
-		5) 
+		4) 
 		if command -v /usr/bin/pcdata &> /dev/null; then
 			/usr/bin/pcdata
 		else
@@ -57,9 +55,9 @@ while true; do
 			fi
 		fi
 		;;
-		6) "$HOME/.local/bin/services/sysupdate" ;;
-		7) "$HOME/.local/bin/services/cleanup" ;;
-		8) "$HOME/.local/bin/services/localai" ;;
+		5) "$HOME/.local/bin/services/sysupdate" ;;
+		6) "$HOME/.local/bin/services/cleanup" ;;
+		7) "$HOME/.local/bin/services/localai" ;;
 		0) echo -e "\n${yellow}Script stopped!${nocolor}\n" ; exit 0 ;;
 		*) echo -en "${red}\nInvalid option!\n\n${nocolor}"  ;;
 	esac
