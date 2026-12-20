@@ -15,6 +15,8 @@ mmproj1="mmproj-Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-BF16.gguf"
 model2="Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf"
 mmproj2="mmproj-Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced-BF16.gguf"
 
+model3="Qwen3.5-9B-The-Defiant-Fable-Uncnr-Heretic-NEO-MAX-MTP-Q5_K_M.gguf"
+mmproj3="mmproj-BF16-TDF.gguf"
 
 #-----------------------------------------------------------------------------------#
 
@@ -42,6 +44,18 @@ run_gemma () {
 
 }
 
+run_qwen_tdf () {
+
+"$dir/$lfversion" \
+-m "$dir/$model3" \
+--mmproj "$dir/$mmproj3" \
+--no-mmproj-offload \
+-ngl 999 \
+-c 25000 \
+-np 1
+
+}
+
 #-----------------------------------------------------------------------------------#
 
 while true; do
@@ -54,6 +68,7 @@ while true; do
 	echo
 	echo "1) Qwen 3.5 9B Uncensored"
 	echo "2) Gemma 4 12B Uncensored"
+	echo "3) Qwen 3.5 9B Uncensored TDF"
 	echo "0) Sair"
 	echo -en "\n${yellow}Escolha uma opção: ${nocolor}"
 	read -r opcao1
@@ -61,6 +76,7 @@ while true; do
 	case "$opcao1" in
 		1) run_qwen ;;
 		2) run_gemma ;;
+		3) run_qwen_tdf
 		0) echo ;
 		   echo -e "${yellow}Script encerrado!${nocolor}" ;
 		   echo ; exit 0 ;;
