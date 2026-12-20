@@ -76,7 +76,7 @@ while true; do
 	case "$opcao1" in
 		1) run_qwen ;;
 		2) run_gemma ;;
-		3) run_qwen_tdf
+		3) run_qwen_tdf ;;
 		0) echo ;
 		   echo -e "${yellow}Script encerrado!${nocolor}" ;
 		   echo ; exit 0 ;;
