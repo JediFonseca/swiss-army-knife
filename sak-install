@@ -9,7 +9,7 @@ nocolor='\033[0m'
 clone_path="$HOME/Downloads/sak_clone"
 installation_path="$HOME/.local/bin"
 
-if command -v apt &> /dev/null; then
+if command -v apt-get &> /dev/null; then
 	sudo apt update
 	sudo apt install -y curl git wget
 elif command -v dnf &> /dev/null; then
