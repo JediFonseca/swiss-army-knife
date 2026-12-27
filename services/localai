@@ -9,6 +9,7 @@ nocolor='\033[0m'
 cachedir="/home/jedifonseca/.cache/Llamafile-personal"
 llamafile_dir="/mnt/Backup/Dados/Documentos/Llamafile"
 lfversion="llamafile-0.10.7"
+llama_cpp_prism_version="0.7.0-dev"
 
 qwen_agressive_model="Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf"
 qwen_agressive_mmproj="mmproj-Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-BF16.gguf"
@@ -95,7 +96,8 @@ while true; do
 
 	echo -e "${blue}=============== IA LOCAL - MENU ===============${nocolor}"
 	echo
-	echo -e "${yellow}Version:${nocolor} $lfversion"
+	echo -e "${yellow}Llamafile Version:${nocolor} $lfversion"
+	echo -e "${yellow}llama.cpp-prism Version:${nocolor} $llama_cpp_prism_version"
 	echo
 	echo "1) Qwen 3.5 9B Uncensored HauhauCS Agressive"
 	echo "2) Qwen 3.5 9B Uncensored The Defiant Fable"
