@@ -7,7 +7,7 @@ blue='\033[0;36m'
 nocolor='\033[0m'
 
 llamafile_dir="/mnt/Backup/Dados/Documentos/Llamafile"
-lfversion="llamafile-0.10.7"
+lfversion=$("/mnt/Backup/Dados/Documentos/Llamafile/llamafile" --version | awk '{print $2}')
 llama_cpp_prism_version=$("$HOME/llama.cpp-prism/build/bin/llama-server" --version 2>&1 | awk 'NR==1 {print $2}')
 
 qwen_agressive_model="Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf"
@@ -37,7 +37,7 @@ mkdir -p \
 
 run_qwen_agressive () {
 
-"$llamafile_dir/$lfversion" \
+"$llamafile_dir/llamafile" \
 -m "$llamafile_dir/$qwen_agressive_model" \
 --mmproj "$llamafile_dir/$qwen_agressive_mmproj" \
 --no-mmproj-offload \
@@ -55,7 +55,7 @@ run_qwen_agressive () {
 
 run_qwen_defiant () {
 
-"$llamafile_dir/$lfversion" \
+"$llamafile_dir/$llamafile" \
 -m "$llamafile_dir/$qwen_defiant_model" \
 --mmproj "$llamafile_dir/$qwen_defiant_mmproj" \
 --no-mmproj-offload \
@@ -73,7 +73,7 @@ run_qwen_defiant () {
 
 run_gemma () {
 
-"$llamafile_dir/$lfversion" \
+"$llamafile_dir/$llamafile" \
 -m "$llamafile_dir/$gemma_model" \
 --mmproj "$llamafile_dir/$gemma_mmproj" \
 --no-mmproj-offload \
