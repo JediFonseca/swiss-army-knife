@@ -6,23 +6,26 @@ red='\033[0;31m'
 blue='\033[0;36m'
 nocolor='\033[0m'
 
-cachedir="/home/jedifonseca/.cache/Llamafile-personal"
 llamafile_dir="/mnt/Backup/Dados/Documentos/Llamafile"
 lfversion="llamafile-0.10.7"
 llama_cpp_prism_version="0.7.0-dev"
 
 qwen_agressive_model="Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf"
 qwen_agressive_mmproj="mmproj-Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-BF16.gguf"
+cachedir_agressive="/home/jedifonseca/.cache/Llamafile-personal/agressive"
 
 gemma_model="Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf"
 gemma_mmproj="mmproj-Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced-BF16.gguf"
+cachedir_gemma="/home/jedifonseca/.cache/Llamafile-personal/gemma"
 
 qwen_defiant_model="Qwen3.5-9B-The-Defiant-Fable-Uncnr-Heretic-NEO-MAX-MTP-Q5_K_M.gguf"
 qwen_defiant_mmproj="mmproj-BF16-TDF.gguf"
+cachedir_defiant="/home/jedifonseca/.cache/Llamafile-personal/defiant"
 
 ternary_model="$HOME/Modelos IA/Ternary-Bonsai-2-27B-Uncensored-Heretic-PTQ1_0.gguf"
 ternary_mmproj="$HOME/Modelos IA/mmproj-Q8_0.gguf"
 ternary_workdir="$HOME/llama.cpp-prism"
+cachedir_ternary="/home/jedifonseca/.cache/Llamafile-personal/ternary"
 
 mkdir -p "$cachedir"
 
@@ -34,7 +37,7 @@ run_qwen_agressive () {
 -m "$llamafile_dir/$qwen_agressive_model" \
 --mmproj "$llamafile_dir/$qwen_agressive_mmproj" \
 --no-mmproj-offload \
---slot-save-path "$cachedir" \
+--slot-save-path "$cachedir_agressive" \
 --jinja \
 --image-min-tokens 2048 \
 --image-max-tokens 2048 \
@@ -50,7 +53,7 @@ run_qwen_defiant () {
 -m "$llamafile_dir/$qwen_defiant_model" \
 --mmproj "$llamafile_dir/$qwen_defiant_mmproj" \
 --no-mmproj-offload \
---slot-save-path "$cachedir" \
+--slot-save-path "$cachedir_defiant" \
 --jinja \
 --image-min-tokens 2048 \
 --image-max-tokens 2048 \
@@ -66,7 +69,7 @@ run_gemma () {
 -m "$llamafile_dir/$gemma_model" \
 --mmproj "$llamafile_dir/$gemma_mmproj" \
 --no-mmproj-offload \
---slot-save-path "$cachedir" \
+--slot-save-path "$cachedir_gemma" \
 --jinja \
 --image-min-tokens 1120 \
 --image-max-tokens 1120 \
@@ -88,6 +91,7 @@ cd "$ternary_workdir" && \
 -c 18432 \
 -np 1 \
 --jinja \
+--slot-save-path "$cachedir_ternary" \
 --reasoning-budget 1024 \
 --no-reasoning-preserve \
 --image-min-tokens 2048 \
