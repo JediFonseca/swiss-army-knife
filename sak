@@ -6,13 +6,39 @@ red='\033[0;31m'
 blue='\033[0;36m'
 nocolor='\033[0m'
 
+run_pcdata () {
+if command -v /usr/bin/pcdata &> /dev/null; then
+			/usr/bin/pcdata
+else
+	echo "PCData is not installed! Do you wish to install ('wget' will be also installed, if not already)?"
+	read -p "Y or N: " opcao2
+	if [[ "$opcao2" == [Yy] ]]; then
+		if command -v wget &> /dev/null; then
+			wget -qO- "https://raw.githubusercontent.com/JediFonseca/pcdata/refs/heads/main/pcdata-install" | sudo bash
+		else
+			if command -v apt &> /dev/null; then
+				sudo apt-get install -y wget
+			elif command -v pacman &> /dev/null; then
+				sudo pacman -S --noconfirm wget
+			elif command -v dnf &> /dev/null; then
+				sudo dnf install -y wget
+			else
+				echo -e "${red}Erro:${nocolor} Package manager not found."
+			fi
+			wget -qO- "https://raw.githubusercontent.com/JediFonseca/pcdata/refs/heads/main/pcdata-install" | sudo bash
+			/usr/bin/pcdata
+		fi	
+	fi
+fi
+}
+
 while true; do
 
 	clear
 	
 	echo -e "${blue}========================= SWISS ARMY KNIFE - MAIN MENU =========================${nocolor}"
 	echo
-	echo "Version: 1.9"
+	echo "Version: 2.0"
 	echo
 	echo "1) Files syncing"
 	echo "2) Access homelab"
@@ -30,31 +56,7 @@ while true; do
 		1) "$HOME/.local/bin/services/mysync" ;;
 		2) exec "$HOME/.local/bin/services/homelab" ;;
 		3) "$HOME/.local/bin/services/cpufreq" ;;
-		4) 
-		if command -v /usr/bin/pcdata &> /dev/null; then
-			/usr/bin/pcdata
-		else
-			echo "PCData is not installed! Do you wish to install ('wget' will be also installed, if not already)?"
-			read -p "Y or N: " opcao2
-			if [[ "$opcao2" == [Yy] ]]; then
-				if command -v wget &> /dev/null; then
-					wget -qO- "https://raw.githubusercontent.com/JediFonseca/pcdata/refs/heads/main/pcdata-install" | sudo bash
-				else
-					if command -v apt &> /dev/null; then
-						sudo apt-get install -y wget
-					elif command -v pacman &> /dev/null; then
-						sudo pacman -S --noconfirm wget
-					elif command -v dnf &> /dev/null; then
-						sudo dnf install -y wget
-					else
-						echo -e "${red}Erro:${nocolor} Package manager not found."
-					fi
-					wget -qO- "https://raw.githubusercontent.com/JediFonseca/pcdata/refs/heads/main/pcdata-install" | sudo bash
-					/usr/bin/pcdata
-				fi	
-			fi
-		fi
-		;;
+		4) run_pcdata ;;
 		5) "$HOME/.local/bin/services/sysupdate" ;;
 		6) "$HOME/.local/bin/services/cleanup" ;;
 		7) "$HOME/.local/bin/services/localai" ;;
