@@ -27,7 +27,11 @@ ternary_mmproj="$HOME/Modelos IA/mmproj-Q8_0.gguf"
 ternary_workdir="$HOME/llama.cpp-prism"
 cachedir_ternary="/home/jedifonseca/.cache/Llamafile-personal/ternary"
 
-mkdir -p "$cachedir"
+mkdir -p \
+"$cachedir_agressive" \
+"$cachedir_defiant" \
+"$cachedir_gemma" \
+"$cachedir_ternary"
 
 #-----------------------------------------------------------------------------------#
 
