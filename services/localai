@@ -70,6 +70,7 @@ run_gemma () {
 --jinja \
 --image-min-tokens 1120 \
 --image-max-tokens 1120 \
+--ubatch-size 2048 \
 -ngl 999 \
 -c 25000 \
 -np 1
