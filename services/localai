@@ -55,7 +55,7 @@ run_qwen_agressive () {
 
 run_qwen_defiant () {
 
-"$llamafile_dir/$llamafile" \
+"$llamafile_dir/llamafile" \
 -m "$llamafile_dir/$qwen_defiant_model" \
 --mmproj "$llamafile_dir/$qwen_defiant_mmproj" \
 --no-mmproj-offload \
@@ -73,7 +73,7 @@ run_qwen_defiant () {
 
 run_gemma () {
 
-"$llamafile_dir/$llamafile" \
+"$llamafile_dir/llamafile" \
 -m "$llamafile_dir/$gemma_model" \
 --mmproj "$llamafile_dir/$gemma_mmproj" \
 --no-mmproj-offload \
