@@ -78,11 +78,12 @@ cd "$ternary_workdir" && \
 --mmproj "$ternary_mmproj" \
 --no-mmproj-offload \
 -ngl 999 \
--c 16384 \
+-c 18432 \
 -np 1 \
 --jinja \
 --reasoning-budget 1024 \
 --no-reasoning-preserve \
+--image-min-tokens 2048 \
 --host 127.0.0.1 \
 --port 8080
 
