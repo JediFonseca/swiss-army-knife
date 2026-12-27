@@ -7,29 +7,48 @@ blue='\033[0;36m'
 nocolor='\033[0m'
 
 cachedir="/home/jedifonseca/.cache/Llamafile-personal"
-dir="/mnt/Backup/Dados/Documentos/Llamafile"
+llamafile_dir="/mnt/Backup/Dados/Documentos/Llamafile"
 lfversion="llamafile-0.10.7"
 
-model1="Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf"
-mmproj1="mmproj-Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-BF16.gguf"
+qwen_agressive_model="Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf"
+qwen_agressive_mmproj="mmproj-Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-BF16.gguf"
 
-model2="Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf"
-mmproj2="mmproj-Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced-BF16.gguf"
+gemma_model="Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf"
+gemma_mmproj="mmproj-Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced-BF16.gguf"
 
-model3="Qwen3.5-9B-The-Defiant-Fable-Uncnr-Heretic-NEO-MAX-MTP-Q5_K_M.gguf"
-mmproj3="mmproj-BF16-TDF.gguf"
+qwen_defiant_model="Qwen3.5-9B-The-Defiant-Fable-Uncnr-Heretic-NEO-MAX-MTP-Q5_K_M.gguf"
+qwen_defiant_mmproj="mmproj-BF16-TDF.gguf"
+
+ternary_model="$HOME/Modelos IA/Ternary-Bonsai-2-27B-Uncensored-Heretic-PTQ1_0.gguf"
+ternary_mmproj="$HOME/Modelos IA/mmproj-Q8_0.gguf"
+ternary_workdir="$HOME/llama.cpp-prism"
 
 mkdir -p "$cachedir"
 
 #-----------------------------------------------------------------------------------#
 
-run_qwen () {
+run_qwen_agressive () {
 
-"$dir/$lfversion" \
--m "$dir/$model1" \
---mmproj "$dir/$mmproj1" \
+"$llamafile_dir/$lfversion" \
+-m "$dir/$qwen_agressive_model" \
+--mmproj "$dir/$qwen_agressive_mmproj" \
 --no-mmproj-offload \
 --slot-save-path "$cachedir" \
+--jinja \
+-ngl 999 \
+-c 25000 \
+-np 1
+
+}
+
+run_qwen_defiant () {
+
+"$llamafile_dir/$lfversion" \
+-m "$dir/$qwen_defiant_model" \
+--mmproj "$dir/$qwen_defiant_mmproj" \
+--no-mmproj-offload \
+--slot-save-path "$cachedir" \
+--jinja \
 -ngl 999 \
 -c 25000 \
 -np 1
@@ -38,27 +57,33 @@ run_qwen () {
 
 run_gemma () {
 
-"$dir/$lfversion" \
--m "$dir/$model2" \
---mmproj "$dir/$mmproj2" \
+"$llamafile_dir/$lfversion" \
+-m "$dir/$gemma_model" \
+--mmproj "$dir/$gemma_mmproj" \
 --no-mmproj-offload \
 --slot-save-path "$cachedir" \
+--jinja \
 -ngl 999 \
 -c 25000 \
 -np 1
 
 }
 
-run_qwen_tdf () {
+run_ternary () {
 
-"$dir/$lfversion" \
--m "$dir/$model3" \
---mmproj "$dir/$mmproj3" \
+cd "$ternary_workdir" && \
+./build/bin/llama-server \
+-m "$ternary_model" \
+--mmproj "$ternary_mmproj" \
 --no-mmproj-offload \
---slot-save-path "$cachedir" \
 -ngl 999 \
--c 25000 \
--np 1
+-c 16384 \
+-np 1 \
+--jinja \
+--reasoning-budget 1024 \
+--no-reasoning-preserve \
+--host 127.0.0.1 \
+--port 8080
 
 }
 
@@ -68,21 +93,23 @@ while true; do
 
 	clear
 
-	echo -e "${blue}=============== MENU LLAMAFILE ===============${nocolor}"
+	echo -e "${blue}=============== IA LOCAL - MENU ===============${nocolor}"
 	echo
 	echo -e "${yellow}Version:${nocolor} $lfversion"
 	echo
-	echo "1) Qwen 3.5 9B Uncensored"
-	echo "2) Gemma 4 12B Uncensored"
-	echo "3) Qwen 3.5 9B Uncensored TDF"
+	echo "1) Qwen 3.5 9B Uncensored HauhauCS Agressive"
+	echo "2) Qwen 3.5 9B Uncensored The Defiant Fable"
+	echo "3) Gemma 4 12B QAT Uncensored HauhauCS Balanced"
+	echo "4) Ternary Bonsai 2 27B Uncensored Heretic PTQ 1.0" 
 	echo "0) Sair"
 	echo -en "\n${yellow}Escolha uma opção: ${nocolor}"
 	read -r opcao1
 
 	case "$opcao1" in
-		1) run_qwen ;;
-		2) run_gemma ;;
-		3) run_qwen_tdf ;;
+		1) run_qwen_agressive ;;
+		2) run_qwen_defiant ;;
+		3) run_gemma ;;
+		4) run_ternary ;;
 		0) echo ;
 		   echo -e "${yellow}Script encerrado!${nocolor}" ;
 		   echo ; exit 0 ;;
