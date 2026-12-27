@@ -14,13 +14,13 @@ qwen_agressive_model="Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf"
 qwen_agressive_mmproj="mmproj-Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-BF16.gguf"
 cachedir_agressive="/home/jedifonseca/.cache/Llamafile-personal/agressive"
 
-gemma_model="Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf"
-gemma_mmproj="mmproj-Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced-BF16.gguf"
-cachedir_gemma="/home/jedifonseca/.cache/Llamafile-personal/gemma"
-
 qwen_defiant_model="Qwen3.5-9B-The-Defiant-Fable-Uncnr-Heretic-NEO-MAX-MTP-Q5_K_M.gguf"
 qwen_defiant_mmproj="mmproj-BF16-TDF.gguf"
 cachedir_defiant="/home/jedifonseca/.cache/Llamafile-personal/defiant"
+
+gemma_model="Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf"
+gemma_mmproj="mmproj-Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced-BF16.gguf"
+cachedir_gemma="/home/jedifonseca/.cache/Llamafile-personal/gemma"
 
 ternary_model="$HOME/Modelos IA/Ternary-Bonsai-2-27B-Uncensored-Heretic-PTQ1_0.gguf"
 ternary_mmproj="$HOME/Modelos IA/mmproj-Q8_0.gguf"
