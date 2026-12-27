@@ -36,6 +36,8 @@ run_qwen_agressive () {
 --no-mmproj-offload \
 --slot-save-path "$cachedir" \
 --jinja \
+--image-min-tokens 2048 \
+--image-max-tokens 2048 \
 -ngl 999 \
 -c 25000 \
 -np 1
@@ -50,6 +52,8 @@ run_qwen_defiant () {
 --no-mmproj-offload \
 --slot-save-path "$cachedir" \
 --jinja \
+--image-min-tokens 2048 \
+--image-max-tokens 2048 \
 -ngl 999 \
 -c 25000 \
 -np 1
@@ -64,6 +68,8 @@ run_gemma () {
 --no-mmproj-offload \
 --slot-save-path "$cachedir" \
 --jinja \
+--image-min-tokens 1120 \
+--image-max-tokens 1120 \
 -ngl 999 \
 -c 25000 \
 -np 1
@@ -84,6 +90,7 @@ cd "$ternary_workdir" && \
 --reasoning-budget 1024 \
 --no-reasoning-preserve \
 --image-min-tokens 2048 \
+--image-max-tokens 2048 \
 --host 127.0.0.1 \
 --port 8080
 
