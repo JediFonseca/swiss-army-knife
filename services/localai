@@ -31,8 +31,8 @@ mkdir -p "$cachedir"
 run_qwen_agressive () {
 
 "$llamafile_dir/$lfversion" \
--m "$dir/$qwen_agressive_model" \
---mmproj "$dir/$qwen_agressive_mmproj" \
+-m "$llamafile_dir/$qwen_agressive_model" \
+--mmproj "$llamafile_dir/$qwen_agressive_mmproj" \
 --no-mmproj-offload \
 --slot-save-path "$cachedir" \
 --jinja \
@@ -45,8 +45,8 @@ run_qwen_agressive () {
 run_qwen_defiant () {
 
 "$llamafile_dir/$lfversion" \
--m "$dir/$qwen_defiant_model" \
---mmproj "$dir/$qwen_defiant_mmproj" \
+-m "$llamafile_dir/$qwen_defiant_model" \
+--mmproj "$llamafile_dir/$qwen_defiant_mmproj" \
 --no-mmproj-offload \
 --slot-save-path "$cachedir" \
 --jinja \
@@ -59,8 +59,8 @@ run_qwen_defiant () {
 run_gemma () {
 
 "$llamafile_dir/$lfversion" \
--m "$dir/$gemma_model" \
---mmproj "$dir/$gemma_mmproj" \
+-m "$llamafile_dir/$gemma_model" \
+--mmproj "$llamafile_dir/$gemma_mmproj" \
 --no-mmproj-offload \
 --slot-save-path "$cachedir" \
 --jinja \
