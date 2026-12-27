@@ -132,7 +132,7 @@ while true; do
 		0) echo ;
 		   echo -e "${yellow}Script encerrado!${nocolor}" ;
 		   echo ; exit 0 ;;
-		*) echo -e "${red}\nOpção inválida:${nocolor} Pressione ENTER para voltar ao menu." ; read -r  ;;
+		*) echo -e "${red}\nOpção inválida:${nocolor} Pressione ENTER para voltar ao menu." ; read -r ; continue ;;
 	esac
 
 	echo -en "${yellow}Execução do modelo encerrada! Pressione ENTER para voltar ao menu.${nocolor}"
