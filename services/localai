@@ -1,147 +1,69 @@
 #!/bin/bash
 
-green='\033[0;32m'
+# Script para conversão de áudios e vídeos para MP3 320kbps via menu de contexto do Dolphin.
+#
+# 1. Colar este script em "~/.local/bin" e dar permissões de execução.
+# 2. Colar o arquivo .desktop correspondente em "~/.local/share/kio/servicemenus/" e dar permissões de execução.
+# 3. Reiniciar o Dolphin.
+
+set -u
+
+cyan='\033[0;36m'
 yellow='\033[1;33m'
 red='\033[0;31m'
-blue='\033[0;36m'
 nocolor='\033[0m'
 
-llamafile_dir="/mnt/Backup/Dados/Documentos/Llamafile"
-lfversion=$("/mnt/Backup/Dados/Documentos/Llamafile/llamafile" --version | awk '{print $2}')
-llama_cpp_prism_version=$("$HOME/llama.cpp-prism/build/bin/llama-server" --version 2>&1 | awk 'NR==1 {print $2}')
+success=0
+failed=0
+skipped=0
 
-qwen_agressive_model="Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf"
-qwen_agressive_mmproj="mmproj-Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-BF16.gguf"
-cachedir_agressive="$HOME/.cache/Llamafile-personal/agressive"
-
-qwen_defiant_model="Qwen3.5-9B-The-Defiant-Fable-Uncnr-Heretic-NEO-MAX-MTP-Q5_K_M.gguf"
-qwen_defiant_mmproj="mmproj-BF16-TDF.gguf"
-cachedir_defiant="$HOME/.cache/Llamafile-personal/defiant"
-
-gemma_model="Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf"
-gemma_mmproj="mmproj-Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced-BF16.gguf"
-cachedir_gemma="$HOME/.cache/Llamafile-personal/gemma"
-
-ternary_model="$HOME/Modelos IA/Ternary-Bonsai-2-27B-Uncensored-Heretic-PTQ1_0.gguf"
-ternary_mmproj="$HOME/Modelos IA/mmproj-Q8_0.gguf"
-ternary_workdir="$HOME/llama.cpp-prism"
-cachedir_ternary="$HOME/.cache/Llamafile-personal/ternary"
-
-mkdir -p \
-"$cachedir_agressive" \
-"$cachedir_defiant" \
-"$cachedir_gemma" \
-"$cachedir_ternary"
-
-#-----------------------------------------------------------------------------------#
-
-run_qwen_agressive () {
-
-"$llamafile_dir/llamafile" \
--m "$llamafile_dir/$qwen_agressive_model" \
---mmproj "$llamafile_dir/$qwen_agressive_mmproj" \
---no-mmproj-offload \
---slot-save-path "$cachedir_agressive" \
---jinja \
---image-min-tokens 1024 \
---image-max-tokens 1024 \
--ngl 999 \
--c 25000 \
--np 1 \
---host 127.0.0.1 \
---port 8080
-
+command -v ffmpeg &> /dev/null || {
+    echo -e "\n${red}Erro:${nocolor} ffmpeg não encontrado."
+    echo -en "\n${yellow}Pressione ENTER para fechar a janela.${nocolor}"
+    read -r
+    exit 1
 }
 
-run_qwen_defiant () {
+for input in "$@"; do
 
-"$llamafile_dir/llamafile" \
--m "$llamafile_dir/$qwen_defiant_model" \
---mmproj "$llamafile_dir/$qwen_defiant_mmproj" \
---no-mmproj-offload \
---slot-save-path "$cachedir_defiant" \
---jinja \
---image-min-tokens 1024 \
---image-max-tokens 1024 \
--ngl 999 \
--c 25000 \
--np 1 \
---host 127.0.0.1 \
---port 8080
+    # Define o nome do arquivo de saída.
+    cd -- "$(dirname -- "$input")"
+    output=$(basename "$input" | sed 's/\.[^.]*$/.mp3/')
 
-}
+    #Define o nome para exibição do arquivo de origem.
+    input_name=$(basename "$input")
 
-run_gemma () {
+    # Não sobrescreve arquivos existentes.
+    if [[ -e "$output" ]]; then
+        echo -e "\n${yellow}Ignorado (destino já existe):${nocolor} $input_name --> $output"
+        ((skipped+=1))
+        continue
+    fi
 
-"$llamafile_dir/llamafile" \
--m "$llamafile_dir/$gemma_model" \
---mmproj "$llamafile_dir/$gemma_mmproj" \
---no-mmproj-offload \
---slot-save-path "$cachedir_gemma" \
---jinja \
---image-min-tokens 1120 \
---image-max-tokens 1120 \
---ubatch-size 2048 \
--ngl 999 \
--c 25000 \
--np 1 \
---host 127.0.0.1 \
---port 8080
+    echo -e "\n${cyan}Convertendo:${nocolor} $input_name --> $output"
 
-}
+    if ffmpeg -hide_banner -n -i "$input" -map 0:a:0 -vn -c:a libmp3lame -b:a 320k "$output" &> /dev/null; then
 
-run_ternary () {
+        ((success+=1))
 
-cd "$ternary_workdir" && \
-./build/bin/llama-server \
--m "$ternary_model" \
---mmproj "$ternary_mmproj" \
---no-mmproj-offload \
--ngl 999 \
--c 18432 \
--np 1 \
---jinja \
---slot-save-path "$cachedir_ternary" \
---reasoning-budget 1024 \
---no-reasoning-preserve \
---image-min-tokens 1024 \
---image-max-tokens 1024 \
---host 127.0.0.1 \
---port 8080
+    else
 
-}
+        echo -e "${red}\nFalha na conversão:${nocolor} $input_name --> $output"
+        ((failed+=1))
+        rm -f -- "$output"
 
-#-----------------------------------------------------------------------------------#
-
-while true; do
-
-	clear
-
-	echo -e "${blue}=============== IA LOCAL - MENU ===============${nocolor}"
-	echo
-	echo -e "${yellow}Llamafile Version:${nocolor} $lfversion"
-	echo -e "${yellow}llama.cpp-prism Version:${nocolor} $llama_cpp_prism_version"
-	echo
-	echo "1) Qwen 3.5 9B Uncensored HauhauCS Agressive"
-	echo "2) Qwen 3.5 9B Uncensored The Defiant Fable"
-	echo "3) Gemma 4 12B QAT Uncensored HauhauCS Balanced"
-	echo "4) Ternary Bonsai 2 27B Uncensored Heretic PTQ 1.0" 
-	echo "0) Sair"
-	echo -en "\n${yellow}Escolha uma opção: ${nocolor}"
-	read -r opcao1
-
-	case "$opcao1" in
-		1) run_qwen_agressive ;;
-		2) run_qwen_defiant ;;
-		3) run_gemma ;;
-		4) run_ternary ;;
-		0) echo ;
-		   echo -e "${yellow}Script encerrado!${nocolor}" ;
-		   echo ; exit 0 ;;
-		*) echo -e "${red}\nOpção inválida:${nocolor} Pressione ENTER para voltar ao menu." ; read -r ; continue ;;
-	esac
-
-	echo -en "${yellow}Execução do modelo encerrada! Pressione ENTER para voltar ao menu.${nocolor}"
-	read -r
+    fi
 
 done
+
+echo
+echo -e "${cyan}=================================${nocolor}"
+echo -e "${cyan}=           RESUMO              =${nocolor}"
+echo -e "${cyan}=================================${nocolor}"
+echo -e "${yellow}Convertidos:${nocolor} $success"
+echo -e "${yellow}Falhas:${nocolor}      $failed"
+echo -e "${yellow}Ignorados:${nocolor}   $skipped"
+echo -e "${cyan}=================================${nocolor}"
+
+echo -en "${yellow}\nTarefa encerrada! Pressione ENTER para fechar.${nocolor}"
+read -r
